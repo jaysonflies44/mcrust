@@ -1,0 +1,9 @@
+research/original/
+research/decompiled/
+research/remapped/
+research/bytecode/
+research/mappings/
+*.jar
+target/
+android/build/
+research/data_c3a/

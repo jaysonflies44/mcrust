@@ -1,0 +1,39 @@
+# McRust — faithful Rust port of the Minecraft Java Edition 26.4.1 client.
+# Governed strictly by MASTER_PROMPT.md. B1 foundation only: nothing is
+# playable yet; see PORT_STATUS.md.
+#
+# Package name is `mcrust` (lowercase, Cargo convention); the app display
+# name "McRust" is the Android app label (B3). Zero external
+# dependencies: B3 shell uses raw JNI/GLES FFI and B4 pipeline uses own
+# JSON/SHA-1 (DECISIONS.md), none added on spec.
+
+[package]
+name = "mcrust"
+version = "0.17.0"
+edition = "2021"
+description = "McRust: Rust port of the Minecraft Java 26.4.1 client (FIRST_PLAYABLE_BASE in progress; not full parity)"
+publish = false
+
+# Root package is its own workspace; additional crates are added only when
+# a bounded task needs one (master prompt §8).
+[workspace]
+
+# cdylib for the Android APK (libmcrust.so, loaded by McRustActivity);
+# rlib so host tests/binaries link the same code.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+# Perf (stream D): thin LTO + single codegen unit for the
+# shipped cdylib (cross-module inlining of the density/
+# meshing hot paths). Fat LTO measured +~65% release compile
+# time on the host for a single-crate build; thin keeps most
+# of the inlining at near-baseline build time.
+# panic stays "unwind" (default): platform::log's panic hook
+# records payload/location and its sink writes are contained
+# with catch_unwind — panic="abort" would turn a contained
+# logging panic into a process abort on Android for a
+# negligible landing-pad saving.
+lto = "thin"
+codegen-units = 1

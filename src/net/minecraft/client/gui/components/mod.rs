@@ -1,0 +1,19 @@
+//! Mirror of `net.minecraft.client.gui.components`
+//! (C8+G1 subset).
+pub mod abstract_option_slider_button;
+pub mod abstract_selection_list;
+pub mod abstract_slider_button;
+pub mod abstract_widget;
+pub mod button;
+pub mod checkbox;
+pub mod common_buttons;
+pub mod cycle_button;
+pub mod edit_box;
+pub mod friends_button;
+pub mod inventory;
+pub mod item_tab_button;
+pub mod lock_icon_button;
+pub mod logo_renderer;
+pub mod options_list;
+pub mod sprite_icon_button;
+pub mod tabs;

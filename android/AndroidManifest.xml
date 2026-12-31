@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- McRust C5 world-render proof (2026-12-30).
+     minSdk 24: arm64 + OpenGL ES 3.0 baseline for the Helio G96 target
+     class; NDK linker API matches (android/build-apk.sh).
+     targetSdk 34: the installed SDK platform/build-tools (34.0.0).
+     INTERNET (C5): first-launch download of the official 26.4.1
+     client JAR from Mojang (manifest -> metadata -> downloads.client,
+     SHA-1/size verified) for starter textures/models/worldgen data;
+     justification in ANDROID.md / DECISIONS.md C5. No other
+     permissions. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.mcrust"
+    android:versionCode="18"
+    android:versionName="0.17.0">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-sdk
+        android:minSdkVersion="24"
+        android:targetSdkVersion="34" />
+
+    <!-- OpenGL ES 3.0 required (0x00030000); renderer decision in
+         DECISIONS.md / ANDROID.md (B3). -->
+    <uses-feature
+        android:glEsVersion="0x00030000"
+        android:required="true" />
+
+    <application
+        android:label="McRust"
+        android:allowBackup="false"
+        android:hasCode="true">
+        <activity
+            android:name=".McRustActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
