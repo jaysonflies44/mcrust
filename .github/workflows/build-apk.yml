@@ -16,6 +16,12 @@ jobs:
         with:
           targets: aarch64-linux-android
 
+      - name: Install Java 17 (bundled R8 8.2.2 rejects class files > Java 21)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Install Android NDK r28c
         id: setup-ndk
         uses: nttld/setup-ndk@v1
